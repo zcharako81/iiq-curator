@@ -34,9 +34,9 @@ from iiq_curate import config
 
 
 def load_smart_env_settings(path: Path | None = None) -> config.SmartEnvSettings:
+    """Load relevant settings from .smart-env/smart_env.json. Falls back to defaults on error."""
     if path is None:
         path = config.SMART_ENV_CONFIG
-    """Load relevant settings from .smart-env/smart_env.json. Falls back to defaults on error."""
     if not path.exists():
         return config.SmartEnvSettings()
     try:
@@ -67,9 +67,9 @@ def load_smart_env_settings(path: Path | None = None) -> config.SmartEnvSettings
 
 
 def load_embedding_model_spec(path: Path | None = None) -> config.EmbeddingModelSpec:
+    """Read the first model entry from embedding_models.ajson. Returns default on failure."""
     if path is None:
         path = config.EMBEDDING_MODELS_CONFIG
-    """Read the first model entry from embedding_models.ajson. Returns default on failure."""
     if not path.exists():
         return config.DEFAULT_EMBEDDING_MODEL
     try:
@@ -167,15 +167,15 @@ def iter_markdown(
     folders: Iterable[str] | None = None,
     vault: Path | None = None,
 ) -> Iterator[Path]:
-    if folders is None:
-        folders = config.CONTENT_FOLDERS
-    if vault is None:
-        vault = config.VAULT_ROOT
     """Yield all .md files under each named folder inside the vault.
 
     Excludes any file whose path contains one of `config.EXCLUDED_PATH_PARTS`
     (e.g. `_proposals/`, `_curator/`, `.smart-env/`, `.obsidian/`).
     """
+    if folders is None:
+        folders = config.CONTENT_FOLDERS
+    if vault is None:
+        vault = config.VAULT_ROOT
     for folder in folders:
         base = vault / folder
         if not base.is_dir():
@@ -189,12 +189,12 @@ def iter_markdown(
 
 
 def iter_xml(vault: Path | None = None) -> Iterator[Path]:
-    if vault is None:
-        vault = config.VAULT_ROOT
     """Yield all .xml files in iiq-reference/examples/.
 
     Excludes `_proposals/`, `_curator/`, etc.
     """
+    if vault is None:
+        vault = config.VAULT_ROOT
     base = vault / config.XML_FOLDER
     if not base.is_dir():
         return
@@ -207,9 +207,9 @@ def iter_xml(vault: Path | None = None) -> Iterator[Path]:
 
 
 def relpath(path: Path, vault: Path | None = None) -> str:
+    """Return path relative to vault using forward slashes."""
     if vault is None:
         vault = config.VAULT_ROOT
-    """Return path relative to vault using forward slashes."""
     return path.resolve().relative_to(vault.resolve()).as_posix()
 
 
@@ -245,10 +245,10 @@ class MarkdownDoc:
 
 
 def read_markdown(path: Path, vault: Path | None = None) -> MarkdownDoc:
-    if vault is None:
-        vault = config.VAULT_ROOT
     """Parse a .md file into a structured MarkdownDoc. Frontmatter is stripped
     out of `text` (if present) and exposed via `frontmatter`."""
+    if vault is None:
+        vault = config.VAULT_ROOT
     text = path.read_text(encoding="utf-8")
     fm: dict = {}
     body = text
@@ -353,15 +353,6 @@ class IndexedFile:
     @property
     def block_count(self) -> int:
         return len(self.block_embeds)
-
-    @property
-    def has_vector(self) -> bool:
-        return self.source_embed is not None and bool(
-            (self.source_embed.get("embeddings") or {}).get(
-                # match any model — caller should pass spec
-                "", {}
-            )
-        )
 
 
 class VaultIndex:

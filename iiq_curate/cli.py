@@ -18,8 +18,6 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
-from typing import Callable
 
 import click
 import numpy as np
@@ -35,24 +33,10 @@ from iiq_curate import (
     lint as lint_mod,
     patterns as patterns_mod,
     query as query_mod,
-    retrieve,
 )
 
 
-def _print(text: str, *, json_output: bool, json_obj=None) -> None:
-    if json_output:
-        if json_obj is not None:
-            click.echo(json.dumps(json_obj, indent=2, default=str))
-        else:
-            click.echo(json.dumps({"output": text}, indent=2))
-    else:
-        click.echo(text)
-
-
-# --- shared options -----------------------------------------------------------
-
-
-def _json_flag() -> Callable:
+def _json_flag():
     return click.option("--json", "json_output", is_flag=True, help="Emit machine-readable JSON.")
 
 

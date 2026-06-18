@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from iiq_curate import config, frontmatter, index, lint
+from iiq_curate import config, index, lint
 
 
 @dataclass

@@ -19,6 +19,7 @@ canvas viewer) can render a graph view of the knowledge base.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -172,14 +173,12 @@ def build_canvas(vault_index: index.VaultIndex | None = None) -> dict:
     for entry in vault_index:
         if not entry.doc.rel_path.startswith("blueprints/"):
             continue
-        import re
         m = re.search(r"XML_(\w+)\.md", entry.doc.path.name)
         if m:
             blueprint_to_class[m.group(1)] = entry.doc.rel_path
     for entry in vault_index:
         if not entry.doc.rel_path.startswith("javadocs/"):
             continue
-        import re
         m = re.search(r"sailpoint\.object\.(\w+)", entry.doc.text)
         if not m:
             continue

@@ -5,8 +5,8 @@ Batch A: Extract all PDFs from web/doc/pdf/ → .md wrappers
 Batch B: Convert key Javadoc HTML → .md (classes not already in iiq-reference/javadocs/)
 
 Usage:
-  python3 -m iiq_curate._phase2 preview
-  python3 -m iiq_curate._phase2 apply
+  python3 scripts/_phase2.py preview
+  python3 scripts/_phase2.py apply
 """
 
 from __future__ import annotations
@@ -19,8 +19,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[2]
-VAULT = PROJECT / "iiq-reference"
+from iiq_curate import config
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT = SCRIPT_DIR.parent
+VAULT = config.VAULT_ROOT
 EXAMPLES = VAULT / "examples"
 JAVADOCS = VAULT / "javadocs"
 PDF_SRC = PROJECT / "web/doc/pdf"

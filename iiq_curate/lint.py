@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
-from iiq_curate import config, frontmatter, index
+from iiq_curate import config, index
 
 # --- Imports detection --------------------------------------------------------
 
@@ -292,8 +292,7 @@ def lint_path(path: Path, *, rules: tuple[str, ...] = ()) -> list[LintFinding]:
     if path.suffix == ".xml":
         # Read raw, build a synthetic MarkdownDoc with the XML as text
         text = path.read_text(encoding="utf-8")
-        from iiq_curate.index import MarkdownDoc
-        doc = MarkdownDoc(
+        doc = index.MarkdownDoc(
             path=path,
             rel_path=index.relpath(path),
             text=text,

@@ -10,8 +10,9 @@ import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[2]
-JAVADOCS_DIR = PROJECT / "iiq-reference" / "javadocs"
+from iiq_curate import config
+
+JAVADOCS_DIR = config.VAULT_ROOT / "javadocs"
 
 NOW = datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

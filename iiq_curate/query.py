@@ -8,10 +8,8 @@ into jq or feeding into the OpenCode subagent.
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
-from typing import Optional
 
-from iiq_curate import embed, index, retrieve
+from iiq_curate import index, retrieve
 
 
 def run(

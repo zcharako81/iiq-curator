@@ -4,8 +4,8 @@ Reads any <sailpoint> XML file, finds every <Rule> element, and writes
 a markdown file for each into iiq-reference/examples/ with proper frontmatter.
 
 Usage:
-    python3 -m iiq_curate.extract_rules <xml_filename>
-    # reads from iiq-reference/examples/<xml_filename>, writes .md files there
+    python3 scripts/extract_rules.py <xml_filename>
+    # reads from <vault>/examples/<xml_filename>, writes .md files there
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-# Paths
-PROJECT = Path(__file__).resolve().parents[2]
-VAULT = PROJECT / "iiq-reference"
+from iiq_curate import config
+
+VAULT = config.VAULT_ROOT
 EXAMPLES_DIR = VAULT / "examples"
 
 

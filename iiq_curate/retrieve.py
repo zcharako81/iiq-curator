@@ -27,8 +27,6 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
-
 import numpy as np
 from rank_bm25 import BM25Okapi
 
@@ -333,13 +331,13 @@ def _vector_section_scores(
             if n > 0:
                 v = v / n
             sim = float(np.dot(v, q))
-            # Block key looks like: "blueprints/XML_Rule.md#H1#H2#{n}"
-            key = block.get("key", "")
-            heading = key.split("#", 1)[-1] if "#" in key else key
-            # Strip trailing #{n}
-            if heading.endswith("}") and "{n}" in key.split("#")[-1] if "#" in key else False:
+            # Block key: "smart_blocks:path.md#H1#H2#{n}"
+            # Extract heading hierarchy after the path
+            full_key = block.get("key", "")
+            heading = full_key.split("#", 1)[-1] if "#" in full_key else full_key
+            # Strip trailing #{n} block index
+            if heading.endswith("}"):
                 heading = heading.rsplit("#", 1)[0]
-            heading = heading.rsplit("#", 1)[0] if heading.endswith("}") else heading
             out[(entry.doc.rel_path, heading)] = sim
     return out
 

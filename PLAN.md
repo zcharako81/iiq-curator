@@ -90,7 +90,8 @@ iiq-curator/
   pyproject.toml
   README.md
   PLAN.md                     ← this file
-  iiq_curate/
+  LICENSE                     ← MIT
+  iiq_curate/                 ← Python package (core library)
     __init__.py
     __main__.py
     cli.py                    ← entry point
@@ -106,7 +107,11 @@ iiq-curator/
     curate.py                 ← session-end ritual
     generate.py               ← Bases + Canvas
     frontmatter_pass.py       ← idempotent script
-.opencode/agent/iiq-curator.md
+  scripts/                    ← Standalone helper scripts (ingestion, extraction)
+    _phase2.py
+    extract_rules.py
+    extract_workflows.py
+    generate_javadocs.py
 ```
 
 ## Out of scope (v1)

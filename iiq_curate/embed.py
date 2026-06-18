@@ -24,12 +24,15 @@ Install sentence-transformers with:
 
 from __future__ import annotations
 
+import json
+import logging
 import os
+import time
 from typing import Optional
 
 import numpy as np
 
-from iiq_curate import config, index
+logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "TaylorAI/bge-micro-v2"
 DEFAULT_OLLAMA_MODEL = "bge-m3"
@@ -52,8 +55,7 @@ def _try_load_sentence_transformers(model_key: str):
         m = SentenceTransformer(model_key, cache_folder=os.path.expanduser("~/.cache/iiq-curator/embeddings"))
         return (m, model_key)
     except Exception as e:
-        # Print once to stderr-style message; we don't actually have stderr handy
-        print(f"[iiq_curate.embed] sentence-transformers load failed: {e}")
+        logger.warning("sentence-transformers load failed: %s", e)
         return None
 
 
@@ -171,7 +173,7 @@ def embed_query(text: str) -> Optional[np.ndarray]:
             arr = arr / n
         return arr
     except Exception as e:
-        print(f"[iiq_curate.embed] embed_query failed: {e}")
+        logger.error("embed_query failed: %s", e)
         return None
 
 
@@ -187,7 +189,7 @@ def embed_documents(texts: list[str]) -> Optional[np.ndarray]:
             vecs = np.stack([model.encode(t) for t in texts], axis=0)
         return np.asarray(vecs, dtype=np.float32)
     except Exception as e:
-        print(f"[iiq_curate.embed] embed_documents failed: {e}")
+        logger.error("embed_documents failed: %s", e)
         return None
 
 
@@ -215,9 +217,6 @@ def write_block_entries(
     matches what `iiq_curate.index.file_hash()` returns. If not provided,
     we fall back to hashing the text body.
     """
-    import json
-    import time
-
     from iiq_curate import index as idx_mod
 
     settings = idx_mod.load_smart_env_settings()

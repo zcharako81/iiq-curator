@@ -7,14 +7,23 @@ and an OpenCode subagent (`iiq-curator`).
 ## Install
 
 ```bash
+# From PyPI (once published):
+pip install iiq-curator
+
+# From GitHub:
+pip install git+https://github.com/zcharako81/iiq-curator.git
+
+# Editable dev install:
+git clone https://github.com/zcharako81/iiq-curator.git
 cd iiq-curator
-python3 -m pip install --user --break-system-packages -e .
+pip install -e .
 ```
 
-Optional (for re-indexing):
+Optional (for re-indexing with real embeddings):
 
 ```bash
-python3 -m pip install --user --break-system-packages -e ".[embed]"
+pip install "iiq-curator[embed]"
+# or: pip install -e ".[embed]"
 ```
 
 ## Quickstart
